@@ -1,11 +1,34 @@
-# TODO
-
 services:
   smafo-backend:
-    restart: unless-stopped
     container-name: smafo-backend-service-01
+    image: smafo-backend:latest
     build: /src/.
+    restart: unless-stopped
+    depends_on:
+      smafo-db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
 
 
+  # NOTE:
+  # This is only used for testing now!
+  # TODO (MK): update this, to use in production
+  smafo-db:
+    restart: unless-stopped
+    container-name: smafo-db-01
+    image: mariadb:latest
+    environment:
+      MARIADB_ROOT_PASSWORD: "YOUR-SUPER-SECRET-PW-HERE"
+      MYSQL_DATABASE: "Smafo"
+      MYSQL_USER: "smafo"
+      MYSQL_PASSWORD: "YOUR-PW-HERE"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "3306:3306"
 
 volumes:

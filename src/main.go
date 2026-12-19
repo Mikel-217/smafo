@@ -44,8 +44,8 @@ func main() {
 	}
 
 	// ===================== Gracefull shutdown handling =====================
-	// This is a bit messy, but yeah
 
+	// This is a bit messy, but yeah. Maybe refactor this
 	go func() {
 		if err := server.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 			utils.Log(utils.Error, err.Error())
