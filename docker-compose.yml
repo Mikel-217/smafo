@@ -1,0 +1,11 @@
+# TODO
+
+services:
+  smafo-backend:
+    restart: unless-stopped
+    container-name: smafo-backend-service-01
+    build: /src/.
+
+
+
+volumes:
