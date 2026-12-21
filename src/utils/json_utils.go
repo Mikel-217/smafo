@@ -28,18 +28,15 @@ func DeserializeBytes[T any](ctx context.Context, content []byte) (T, error) {
 	return item, nil
 }
 
-func SerializeHttpRequest(ctx context.Context, w http.ResponseWriter, statusCode int, data any) error {
+func SerializeHttpRequest(ctx context.Context, w http.ResponseWriter, statusCode int, data any) {
 
 	jsonData, err := json.Marshal(data)
 
 	if err != nil {
 		RespondWithError(ctx, w, err, http.StatusInternalServerError)
-		return err
 	}
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(statusCode)
 	w.Write(jsonData)
-
-	return nil
 }
