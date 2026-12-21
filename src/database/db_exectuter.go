@@ -3,14 +3,14 @@ package database
 import (
 	"context"
 
-	"github.com/Mikel-217/smafo/global"
+	globalerrors "github.com/Mikel-217/smafo/global/errors"
 )
 
 // Execute a sql statement
 func (d *DbHandler) ExectuteSql(ctx context.Context, query string, args []any) (int64, error) {
 
 	if query == "" {
-		return 0, global.ERR_STRING_EMPTY
+		return 0, globalerrors.ERR_STRING_EMPTY
 	}
 
 	result, err := d.dbCon.ExecContext(ctx, query, args...)

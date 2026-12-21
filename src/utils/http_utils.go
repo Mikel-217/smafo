@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/Mikel-217/smafo/global"
+	globalerrors "github.com/Mikel-217/smafo/global/errors"
 )
 
 type httpErrorResponse struct {
@@ -38,7 +39,7 @@ func RespondWithError(ctx context.Context, w http.ResponseWriter, err error, sta
 func GetPathParam(r *http.Request, paramName string) (string, error) {
 
 	if paramName == "" {
-		return "", global.ERR_STRING_EMPTY
+		return "", globalerrors.ERR_STRING_EMPTY
 	}
 
 	return r.PathValue(paramName), nil

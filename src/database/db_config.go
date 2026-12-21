@@ -5,7 +5,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/Mikel-217/smafo/global"
+	globalerrors "github.com/Mikel-217/smafo/global/errors"
 	_ "github.com/go-sql-driver/mysql"
 )
 
@@ -43,7 +43,7 @@ func (d *DbHandler) ConfigureDatabase() error {
 	filePath := os.Getenv("DB_SETUP")
 
 	if filePath == "" {
-		return global.ERR_STRING_EMPTY
+		return globalerrors.ERR_STRING_EMPTY
 	}
 
 	data, err := os.ReadFile(filePath)

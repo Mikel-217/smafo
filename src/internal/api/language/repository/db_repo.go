@@ -4,10 +4,8 @@ import (
 	"context"
 
 	"github.com/Mikel-217/smafo/database"
-	"github.com/Mikel-217/smafo/internal/language/structs"
+	"github.com/Mikel-217/smafo/internal/api/language/structs"
 )
-
-// TODO (MK)
 
 type LanguageDbRepo struct {
 	db *database.DbHandler

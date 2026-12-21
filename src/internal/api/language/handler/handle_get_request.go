@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"net/http"
-	"time"
 
 	"github.com/Mikel-217/smafo/global"
 	"github.com/Mikel-217/smafo/utils"
@@ -12,7 +11,7 @@ import (
 // Handels getting a language by id
 func (h *LanguageHandler) HandleGettingLanguageById(w http.ResponseWriter, r *http.Request) {
 
-	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), global.REQUEST_TIMEOUT)
 
 	defer cancel()
 
@@ -36,7 +35,7 @@ func (h *LanguageHandler) HandleGettingLanguageById(w http.ResponseWriter, r *ht
 // Handels getting all languages
 func (h *LanguageHandler) HandleGettingAllLanguages(w http.ResponseWriter, r *http.Request) {
 
-	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), global.REQUEST_TIMEOUT)
 
 	defer cancel()
 

@@ -1,7 +1,7 @@
 package handler
 
 import (
-	"github.com/Mikel-217/smafo/internal/language/services"
+	"github.com/Mikel-217/smafo/internal/api/language/services"
 )
 
 type LanguageHandler struct {

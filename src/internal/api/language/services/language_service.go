@@ -3,9 +3,9 @@ package services
 import (
 	"context"
 
-	"github.com/Mikel-217/smafo/global"
-	"github.com/Mikel-217/smafo/internal/language/repository"
-	"github.com/Mikel-217/smafo/internal/language/structs"
+	globalerrors "github.com/Mikel-217/smafo/global/errors"
+	"github.com/Mikel-217/smafo/internal/api/language/repository"
+	"github.com/Mikel-217/smafo/internal/api/language/structs"
 )
 
 type LanguageService struct {
@@ -22,7 +22,7 @@ func CreateNewLanguageService(r *repository.LanguageDbRepo) *LanguageService {
 func (s *LanguageService) GetLanguageById(ctx context.Context, id uint) (structs.Language, error) {
 
 	if id == 0 {
-		return structs.Language{}, global.ERR_ID_INVALID
+		return structs.Language{}, globalerrors.ERR_ID_INVALID
 	}
 
 	return s.repo.GetLanguageById(ctx, id)

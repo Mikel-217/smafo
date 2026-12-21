@@ -3,7 +3,7 @@ package language
 import (
 	"context"
 
-	"github.com/Mikel-217/smafo/internal/language/structs"
+	"github.com/Mikel-217/smafo/internal/api/language/structs"
 )
 
 type LanguageRepo interface {

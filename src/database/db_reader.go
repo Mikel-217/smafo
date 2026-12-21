@@ -4,7 +4,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/Mikel-217/smafo/global"
+	globalerrors "github.com/Mikel-217/smafo/global/errors"
 )
 
 func (d *DbHandler) QueryOne[T any](ctx context.Context, query string, args []any) (T, error) {
@@ -12,7 +12,7 @@ func (d *DbHandler) QueryOne[T any](ctx context.Context, query string, args []an
 	var tmp T
 
 	if query == "" {
-		return tmp, global.ERR_STRING_EMPTY
+		return tmp, globalerrors.ERR_STRING_EMPTY
 	}
 
 	results, err := d.QueryMany[T](ctx, query, args)
@@ -22,7 +22,7 @@ func (d *DbHandler) QueryOne[T any](ctx context.Context, query string, args []an
 	}
 
 	if len(results) != 1 {
-		return tmp, global.ERR_TOO_MUCH
+		return tmp, globalerrors.ERR_TOO_MUCH
 	}
 
 	return results[0], nil
@@ -31,7 +31,7 @@ func (d *DbHandler) QueryOne[T any](ctx context.Context, query string, args []an
 func (d *DbHandler) QueryMany[T any](ctx context.Context, query string, args []any) ([]T, error) {
 
 	if query == "" {
-		return nil, global.ERR_STRING_EMPTY
+		return nil, globalerrors.ERR_STRING_EMPTY
 	}
 
 	rows, err := d.dbCon.QueryContext(ctx, query, args...)
