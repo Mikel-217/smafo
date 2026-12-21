@@ -11,13 +11,13 @@ import (
 	langhandler "github.com/Mikel-217/smafo/internal/api/language/handler"
 	langrepo "github.com/Mikel-217/smafo/internal/api/language/repository"
 	langservice "github.com/Mikel-217/smafo/internal/api/language/services"
+	"github.com/Mikel-217/smafo/internal/api/middleware"
 	oshandler "github.com/Mikel-217/smafo/internal/api/operating_system/handler"
 	osrepo "github.com/Mikel-217/smafo/internal/api/operating_system/repository"
 	osservice "github.com/Mikel-217/smafo/internal/api/operating_system/services"
 	packagetypehandler "github.com/Mikel-217/smafo/internal/api/package_types/handler"
 	packagetyperepo "github.com/Mikel-217/smafo/internal/api/package_types/repository"
 	packagetypeservice "github.com/Mikel-217/smafo/internal/api/package_types/services"
-	"github.com/Mikel-217/smafo/internal/middleware"
 )
 
 func ConfigureHttpServer(ctx context.Context, db *database.DbHandler) (*http.Server, error) {
