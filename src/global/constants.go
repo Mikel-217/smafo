@@ -2,7 +2,7 @@ package global
 
 import "time"
 
-// For cache keys
+// For context keys
 const (
 	REQUEST_ID_KEY = "REQ_ID"
 )
@@ -11,6 +11,8 @@ const (
 const (
 	LANG_PATH_KEY         = "lang_id"
 	PACKAGE_TYPE_PATH_KEY = "packg_id"
+	OS_PATH_KEY           = "os_id"
+	OS_PATH_KEY_NAME      = "os_name"
 )
 
 const (

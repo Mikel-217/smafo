@@ -29,7 +29,7 @@ func (h *LanguageHandler) HandleGettingLanguageById(w http.ResponseWriter, r *ht
 		return
 	}
 
-	utils.SerializeHttpRequest(ctx, w, http.StatusOK, lang)
+	utils.RespondWithJson(ctx, w, http.StatusOK, lang)
 }
 
 // Handels getting all languages
@@ -46,5 +46,5 @@ func (h *LanguageHandler) HandleGettingAllLanguages(w http.ResponseWriter, r *ht
 		return
 	}
 
-	utils.SerializeHttpRequest(ctx, w, http.StatusOK, languages)
+	utils.RespondWithJson(ctx, w, http.StatusOK, languages)
 }

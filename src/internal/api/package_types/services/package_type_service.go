@@ -9,10 +9,10 @@ import (
 )
 
 type PackageTypeService struct {
-	repo *repository.PackageTypeRepo
+	repo *repository.PackageTypeDbRepo
 }
 
-func CreateNewPackageTypeService(r *repository.PackageTypeRepo) *PackageTypeService {
+func CreateNewPackageTypeService(r *repository.PackageTypeDbRepo) *PackageTypeService {
 	return &PackageTypeService{
 		repo: r,
 	}

@@ -11,6 +11,9 @@ import (
 	langhandler "github.com/Mikel-217/smafo/internal/api/language/handler"
 	langrepo "github.com/Mikel-217/smafo/internal/api/language/repository"
 	langservice "github.com/Mikel-217/smafo/internal/api/language/services"
+	oshandler "github.com/Mikel-217/smafo/internal/api/operating_system/handler"
+	osrepo "github.com/Mikel-217/smafo/internal/api/operating_system/repository"
+	osservice "github.com/Mikel-217/smafo/internal/api/operating_system/services"
 	packagetypehandler "github.com/Mikel-217/smafo/internal/api/package_types/handler"
 	packagetyperepo "github.com/Mikel-217/smafo/internal/api/package_types/repository"
 	packagetypeservice "github.com/Mikel-217/smafo/internal/api/package_types/services"
@@ -45,6 +48,17 @@ func ConfigureHttpServer(ctx context.Context, db *database.DbHandler) (*http.Ser
 
 	muxMainRouter.HandleFunc("GET /package_types/all", packageTypeHandler.HandleGettingAllPackageTypes)
 	muxMainRouter.HandleFunc("GET /package_types/{packg_id}/{lang_id}", packageTypeHandler.HandleGettingPackageTypeById)
+
+	// ======== Operatingsystem ========
+
+	osRepo := osrepo.CreateNewOsDbRepo(db)
+	osService := osservice.CreateNewOsService(osRepo)
+
+	osHandler := oshandler.CreateNewOsHandler(osService)
+
+	muxMainRouter.HandleFunc("GET /os/all", osHandler.HandleGettingAllOs)
+	muxMainRouter.HandleFunc("GET /os/{os_id}", osHandler.HandleGettingOsById)
+	muxMainRouter.HandleFunc("GET /os/{os_name}", osHandler.HandleGettingOsByName)
 
 	// ======== Server config ========
 

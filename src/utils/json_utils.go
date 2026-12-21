@@ -28,7 +28,7 @@ func DeserializeBytes[T any](ctx context.Context, content []byte) (T, error) {
 	return item, nil
 }
 
-func SerializeHttpRequest(ctx context.Context, w http.ResponseWriter, statusCode int, data any) {
+func RespondWithJson(ctx context.Context, w http.ResponseWriter, statusCode int, data any) {
 
 	jsonData, err := json.Marshal(data)
 

@@ -35,7 +35,7 @@ func (p *PackageTypeHandler) HandleGettingPackageTypeById(w http.ResponseWriter,
 		return
 	}
 
-	utils.SerializeHttpRequest(ctx, w, http.StatusOK, packageType)
+	utils.RespondWithJson(ctx, w, http.StatusOK, packageType)
 }
 
 func (p *PackageTypeHandler) HandleGettingAllPackageTypes(w http.ResponseWriter, r *http.Request) {
@@ -58,5 +58,5 @@ func (p *PackageTypeHandler) HandleGettingAllPackageTypes(w http.ResponseWriter,
 		return
 	}
 
-	utils.SerializeHttpRequest(ctx, w, http.StatusOK, packageTypes)
+	utils.RespondWithJson(ctx, w, http.StatusOK, packageTypes)
 }
