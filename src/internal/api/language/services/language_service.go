@@ -4,15 +4,15 @@ import (
 	"context"
 
 	globalerrors "github.com/Mikel-217/smafo/global/errors"
-	"github.com/Mikel-217/smafo/internal/api/language/repository"
+	"github.com/Mikel-217/smafo/internal/api/language"
 	"github.com/Mikel-217/smafo/internal/api/language/structs"
 )
 
 type LanguageService struct {
-	repo *repository.LanguageDbRepo
+	repo language.LanguageRepo
 }
 
-func CreateNewLanguageService(r *repository.LanguageDbRepo) *LanguageService {
+func CreateNewLanguageService(r language.LanguageRepo) *LanguageService {
 	return &LanguageService{
 		repo: r,
 	}

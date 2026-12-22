@@ -13,6 +13,7 @@ const (
 	PACKAGE_TYPE_PATH_KEY = "packg_id"
 	OS_PATH_KEY           = "os_id"
 	OS_PATH_KEY_NAME      = "os_name"
+	APP_PATH_KEY          = "app_id"
 )
 
 const (

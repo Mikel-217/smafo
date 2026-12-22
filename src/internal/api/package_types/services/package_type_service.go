@@ -4,15 +4,15 @@ import (
 	"context"
 
 	globalerrors "github.com/Mikel-217/smafo/global/errors"
-	"github.com/Mikel-217/smafo/internal/api/package_types/repository"
+	packagetypes "github.com/Mikel-217/smafo/internal/api/package_types"
 	"github.com/Mikel-217/smafo/internal/api/package_types/structs"
 )
 
 type PackageTypeService struct {
-	repo *repository.PackageTypeDbRepo
+	repo packagetypes.PackageTypeRepo
 }
 
-func CreateNewPackageTypeService(r *repository.PackageTypeDbRepo) *PackageTypeService {
+func CreateNewPackageTypeService(r packagetypes.PackageTypeRepo) *PackageTypeService {
 	return &PackageTypeService{
 		repo: r,
 	}

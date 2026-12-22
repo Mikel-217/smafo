@@ -4,15 +4,15 @@ import (
 	"context"
 
 	globalerrors "github.com/Mikel-217/smafo/global/errors"
-	"github.com/Mikel-217/smafo/internal/api/operating_system/repository"
+	operatingsystem "github.com/Mikel-217/smafo/internal/api/operating_system"
 	"github.com/Mikel-217/smafo/internal/api/operating_system/structs"
 )
 
 type OsService struct {
-	repo *repository.OsDbRepo
+	repo operatingsystem.OsRepo
 }
 
-func CreateNewOsService(r *repository.OsDbRepo) *OsService {
+func CreateNewOsService(r operatingsystem.OsRepo) *OsService {
 	return &OsService{
 		repo: r,
 	}
