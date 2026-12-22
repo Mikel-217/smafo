@@ -21,7 +21,6 @@ Apps:
 - Webserver
 - Container repo
 - Git remote server
-- Kubernetes
 
 
 Currently supported Proxmox VE versions:
