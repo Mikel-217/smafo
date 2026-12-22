@@ -26,3 +26,8 @@ Apps:
 
 Currently supported Proxmox VE versions:
 - v7
+
+
+## Architecture:
+
+![](/docs/Smafo.png)
