@@ -3,7 +3,7 @@ package structs
 // Those are the VMs a node has
 // /api2/json/nodes/{NodeId}/quemu
 type ProxmoxQemu struct {
-	Id                string `json:"vmid"`
+	Id                int    `json:"vmid"`
 	Name              string `json:"name"`
 	Pid               string `json:"pid"`
 	Template          string `json:"template"`

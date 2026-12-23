@@ -150,3 +150,8 @@ CREATE NEW TABLE BackupLocations();
 
 -- All configs a user has added:
 CREATE NEW TABLE BackupConfig();
+
+
+-- TODO (MK): Add more tables about VM config stuff
+--  - Save the user theyre and the init PW
+--  - Save general configs

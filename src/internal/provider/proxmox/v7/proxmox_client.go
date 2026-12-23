@@ -2,6 +2,8 @@ package v7
 
 import "net/http"
 
+// TODO (MK)
+
 type ProxmoxClient struct {
 	BaseUrl    string
 	UserName   string
@@ -9,11 +11,9 @@ type ProxmoxClient struct {
 	httpClient *http.Client
 }
 
-func CreateNewProxmoxClient(url, name, apiKey string, client *http.Client) *ProxmoxClient {
-	return &ProxmoxClient{
-		BaseUrl:    url,
-		UserName:   name,
-		apiKey:     apiKey,
-		httpClient: client,
-	}
+func CreateNewProxmoxClient() *ProxmoxClient {
+
+	panic("You are using the wrong version! V7 is currently not avaliable!")
+
+	// return &ProxmoxClient{}
 }

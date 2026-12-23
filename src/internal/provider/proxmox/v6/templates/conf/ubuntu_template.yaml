@@ -1,0 +1,31 @@
+hostname: REPLACE_HOSTNAME
+manage_etc_hosts: true
+
+locale: de_DE.UTF-8
+timezone: Europe/Berlin
+
+package_update: true
+packages:
+  - openssh-server
+  - qemu-guest-agent
+
+ssh_pwauth: true
+
+users:
+  - default
+  - name: REPLACE_USERNAME
+    gecops: Default username, configured by user
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: "REPLACE_PW"
+
+chpasswd:
+  expire: false
+  list: |
+      root:REPLACE_ROOT_PW
+
+runcmd:
+  - localectl set-locale LANG=de_DE.UTF-8 || true
+  - systemctl enable --now ssh || systemctl enable --now sshd
+  - systemctl enable --now qemu-guest-agent || true
