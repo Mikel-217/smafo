@@ -26,9 +26,18 @@ func CreateNewProxmoxClient(url, name, apiKey string, client *http.Client) *Prox
 	}
 }
 
+var (
+	request *http.Request
+	err     error
+)
+
 func (p *ProxmoxClient) ExecuteRequest[T any](ctx context.Context, requestedPath, method, jsonBody string) ([]T, error) {
 
-	request, err := http.NewRequestWithContext(ctx, method, p.BaseUrl+requestedPath, bytes.NewReader([]byte(jsonBody)))
+	if jsonBody == "" {
+		request, err = http.NewRequestWithContext(ctx, method, p.BaseUrl+requestedPath, nil)
+	} else {
+		request, err = http.NewRequestWithContext(ctx, method, p.BaseUrl+requestedPath, bytes.NewReader([]byte(jsonBody)))
+	}
 
 	if err != nil {
 		return nil, err

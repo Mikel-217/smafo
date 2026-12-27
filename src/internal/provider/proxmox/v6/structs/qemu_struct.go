@@ -1,5 +1,7 @@
 package structs
 
+import datatransfareobjects "github.com/Mikel-217/smafo/internal/provider/proxmox/data_transfare_objects"
+
 // VM struct.
 // Use this with a get
 //
@@ -17,7 +19,32 @@ type ProxmoxQemu struct {
 	CurrentMemory     uint   `json:"mem"`
 	Disk              uint   `json:"disk"`
 	CurrentDiskWrite  uint   `json:"diskwrite"`
-	CurrrentDiskRead  uint   `json:"diskread"`
+	CurrentDiskRead   uint   `json:"diskread"`
 	CurrentNetworkIn  uint   `json:"netin"`
 	CurrentNetworkOut uint   `json:"netout"`
+}
+
+func (p *ProxmoxQemu) TransfareToDto(nodeName string) datatransfareobjects.QemuDto {
+
+	if p == nil {
+		return datatransfareobjects.QemuDto{}
+	}
+
+	return datatransfareobjects.QemuDto{
+		Id:                p.Id,
+		Name:              p.Name,
+		NodeName:          nodeName,
+		Pid:               p.Pid,
+		Template:          p.Template,
+		Status:            p.Status,
+		MaxCPU:            p.MaxCPU,
+		CurrentCPU:        p.CurrentCPU,
+		MaxMemory:         p.MaxMemory,
+		CurrentMemory:     p.CurrentMemory,
+		Disk:              p.Disk,
+		CurrentDiskWrite:  p.CurrentDiskWrite,
+		CurrrentDiskRead:  p.CurrentDiskRead,
+		CurrentNetworkIn:  p.CurrentNetworkIn,
+		CurrentNetworkOut: p.CurrentNetworkOut,
+	}
 }

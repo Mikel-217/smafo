@@ -155,3 +155,4 @@ CREATE NEW TABLE BackupConfig();
 -- TODO (MK): Add more tables about VM config stuff
 --  - Save the user theyre and the init PW
 --  - Save general configs
+--  - Host Types: so we know what client to use and which version (Proxmox v6, v7; Kubernetes)

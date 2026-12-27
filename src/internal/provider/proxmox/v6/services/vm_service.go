@@ -28,8 +28,8 @@ func (p *ProxmoxV6Service) StartVM(ctx context.Context, node string, vmId uint) 
 		return err
 	}
 
-	if _, err := p.client.ExecuteRequest[structs.ProxmoxWrapper[string]](ctx,
-		replaceNodeIdVmId(STATUS_START, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
+	if _, err := p.client.ExecuteRequest[string](ctx,
+		replaceNodeIdVmId(VM_STATUS_START, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
 		return err
 	}
 
@@ -52,8 +52,8 @@ func (p *ProxmoxV6Service) RestartVM(ctx context.Context, node string, vmId uint
 		return err
 	}
 
-	if _, err := p.client.ExecuteRequest[structs.ProxmoxWrapper[string]](ctx,
-		replaceNodeIdVmId(STATUS_REBOOT, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
+	if _, err := p.client.ExecuteRequest[string](ctx,
+		replaceNodeIdVmId(VM_STATUS_REBOOT, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
 		return err
 	}
 
@@ -78,8 +78,8 @@ func (p *ProxmoxV6Service) StopVM(ctx context.Context, node string, vmId uint) e
 		return err
 	}
 
-	if _, err := p.client.ExecuteRequest[structs.ProxmoxWrapper[string]](ctx,
-		replaceNodeIdVmId(STATUS_STOP, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
+	if _, err := p.client.ExecuteRequest[string](ctx,
+		replaceNodeIdVmId(VM_STATUS_STOP, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
 		return err
 	}
 
@@ -104,8 +104,8 @@ func (p *ProxmoxV6Service) ShutDownVM(ctx context.Context, node string, vmId uin
 		return err
 	}
 
-	if _, err := p.client.ExecuteRequest[structs.ProxmoxWrapper[string]](ctx,
-		replaceNodeIdVmId(STATUS_SHUTDOWN, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
+	if _, err := p.client.ExecuteRequest[string](ctx,
+		replaceNodeIdVmId(VM_STATUS_SHUTDOWN, node, strconv.Itoa(int(vmId))), "POST", string(json)); err != nil {
 		return err
 	}
 
@@ -117,6 +117,24 @@ func (p *ProxmoxV6Service) GetCurrentVMStatus(ctx context.Context, node string, 
 	return datatransfareobjects.QemuStatusDto{}, errors.ErrUnsupported
 }
 
+// Gets all vms a node has
 func (p *ProxmoxV6Service) GetAllVMs(ctx context.Context, node string) ([]datatransfareobjects.QemuDto, error) {
-	return []datatransfareobjects.QemuDto{}, errors.ErrUnsupported
+
+	if node != "" {
+		return []datatransfareobjects.QemuDto{}, globalerrors.ERR_STRING_EMPTY
+	}
+
+	response, err := p.client.ExecuteRequest[structs.ProxmoxQemu](ctx, replaceNodeId(NODE_GET_ALL_VM, node), "GET", "")
+
+	if err != nil {
+		return []datatransfareobjects.QemuDto{}, err
+	}
+
+	dto := make([]datatransfareobjects.QemuDto, len(response))
+
+	for i := range response {
+		dto = append(dto, response[i].TransfareToDto(node))
+	}
+
+	return dto, err
 }
