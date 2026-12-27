@@ -1,6 +1,9 @@
 package structs
 
-// The node were
+// Node struct.
+// Use this with a get
+//
+// URL:
 // /api2/json/nodes
 type ProxmoxNode struct {
 	Id             string  `json:"id"`

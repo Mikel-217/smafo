@@ -1,5 +1,9 @@
 package structs
 
+// Disk struct.
+// Use this with a get
+//
+// URL:
 // /api2/json/nodes/{nodeId}/disks/list
 type ProxmoxDisk struct {
 	Serial   string `json:"serial"`

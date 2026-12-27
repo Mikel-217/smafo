@@ -1,7 +1,10 @@
 package structs
 
+// Used for executing a command inside the vm
+// Use this with a post
+//
+// URL:
 // /api2/json/nodes/{nodeId}/quemu/{vmid}/agent/exec
-// NOTE: use this for POST only!
 type PromoxAgentExec struct {
 	NodeName string   `json:"node"`
 	VmId     int      `json:"vmid"` // TODO (MK): Check this!
