@@ -6,3 +6,11 @@ type User struct {
 	UserPwHash string `json:"UserPw,omitempty"`
 	Email      string `json:"Email"`
 }
+
+func (u *User) ToDbArgs() []any {
+	return []any{
+		u.UserName,
+		u.UserPwHash,
+		u.Email,
+	}
+}
